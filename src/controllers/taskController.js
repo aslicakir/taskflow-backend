@@ -1,8 +1,39 @@
 const { randomUUID } = require('node:crypto');
 const taskRepository = require('../repositories/taskRepository');
 
+function sendTaskList(req, res, extraFilters = {}) {
+  const query = { ...req.query };
+  if (query.sort && !query.sortBy) query.sortBy = query.sort;
+  delete query.sort;
+  const result = taskRepository.list({ ...query, ...extraFilters });
+  return res.status(200).json({
+    data: result.items,
+    meta: {
+      page: result.page,
+      limit: result.limit,
+      total: result.total,
+      totalPages: result.totalPages
+    }
+  });
+}
+
 function listTasks(req, res) {
-  res.status(200).json({ data: taskRepository.findAll() });
+  return sendTaskList(req, res);
+}
+
+function searchTasks(req, res) {
+  if (!req.query.keyword || req.query.keyword.trim() === '') {
+    return res.status(400).json({ message: 'Arama için keyword sorgu parametresi zorunludur.' });
+  }
+  return sendTaskList(req, res);
+}
+
+function listTasksByAssignee(req, res) {
+  const assignee = req.params.assignee.trim();
+  if (!assignee) {
+    return res.status(400).json({ message: 'Çalışan adı boş olamaz.' });
+  }
+  return sendTaskList(req, res, { assignee });
 }
 
 function getTask(req, res) {
@@ -15,20 +46,15 @@ function getTask(req, res) {
 }
 
 function createTask(req, res) {
-  const { title, description = '', assignee = '', status = 'pending', priority = 'medium' } = req.body;
-
-  if (typeof title !== 'string' || title.trim() === '') {
-    return res.status(400).json({ message: 'title alanı boş olmayan bir metin olmalıdır.' });
-  }
-
+  const body = req.body;
   const now = new Date().toISOString();
   const task = {
     id: randomUUID(),
-    title: title.trim(),
-    description: typeof description === 'string' ? description : '',
-    assignee: typeof assignee === 'string' ? assignee : '',
-    status: typeof status === 'string' ? status : 'pending',
-    priority: typeof priority === 'string' ? priority : 'medium',
+    title: body.title.trim(),
+    description: body.description === undefined ? '' : body.description.trim(),
+    assignee: body.assignee === undefined ? '' : body.assignee.trim(),
+    status: body.status || 'pending',
+    priority: body.priority || 'medium',
     createdAt: now,
     updatedAt: now
   };
@@ -37,17 +63,15 @@ function createTask(req, res) {
 }
 
 function updateTask(req, res) {
-  const allowedFields = ['title', 'description', 'assignee', 'status', 'priority'];
   const updates = {};
-
-  for (const field of allowedFields) {
-    if (Object.hasOwn(req.body, field)) updates[field] = req.body[field];
+  for (const field of ['title', 'description', 'assignee', 'status', 'priority']) {
+    if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+      updates[field] = typeof req.body[field] === 'string' &&
+        ['title', 'description', 'assignee'].includes(field)
+        ? req.body[field].trim()
+        : req.body[field];
+    }
   }
-
-  if (Object.hasOwn(updates, 'title') && (typeof updates.title !== 'string' || updates.title.trim() === '')) {
-    return res.status(400).json({ message: 'title alanı boş olmayan bir metin olmalıdır.' });
-  }
-  if (typeof updates.title === 'string') updates.title = updates.title.trim();
 
   updates.updatedAt = new Date().toISOString();
   const task = taskRepository.update(req.params.id, updates);
@@ -67,4 +91,12 @@ function deleteTask(req, res) {
   return res.status(200).json({ message: 'Görev silindi.' });
 }
 
-module.exports = { listTasks, getTask, createTask, updateTask, deleteTask };
+module.exports = {
+  listTasks,
+  searchTasks,
+  listTasksByAssignee,
+  getTask,
+  createTask,
+  updateTask,
+  deleteTask
+};

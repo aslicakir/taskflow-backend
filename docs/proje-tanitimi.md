@@ -2,27 +2,28 @@
 
 ## Projenin amacı
 
-TaskFlow, yazılım ekiplerinin görevlerini tek bir REST API üzerinden kaydetmesine ve takip etmesine yardımcı olan eğitim amaçlı bir görev yönetim sistemi projesidir. Proje; Node.js ve Express.js ile sunucu geliştirme, REST uç noktaları tasarlama, JSON verisiyle çalışma, CRUD işlemleri ve middleware kullanımını uygulamalı olarak göstermek için hazırlanmıştır.
+TaskFlow, bir yazılım ekibinin görevlerini REST API üzerinden kaydetmesine ve takip etmesine yardımcı olan eğitim amaçlı bir görev yönetim sistemidir. Proje, Node.js ve Express.js ile backend geliştirme, routing, middleware, CRUD, JSON veri saklama ve API istemcisiyle çalışma konularını uygulamalı olarak gösterir.
 
 ## Senaryo
 
-Bir yazılım ekibi; görev başlığını ve açıklamasını, görevin atandığı kişiyi, durumunu ve önceliğini takip etmek istemektedir. TaskFlow API, istemcilerin görevleri eklemesine, listelemesine, ayrıntısını görmesine, güncellemesine ve silmesine imkân verir. Bu temel sürümde veriler proje içindeki `data/tasks.json` dosyasında saklanır.
-
-## Kullanılan teknolojiler
-
-- Node.js
-- Express.js
-- JSON dosyası ile basit yerel veri saklama
-- Postman ile API isteklerini deneme
+Bir ekip görev başlığını, açıklamasını, sorumlusunu, durumunu ve önceliğini takip etmek ister. API görev oluşturma, listeleme, ayrıntı görüntüleme, güncelleme ve silme işlemlerini sağlar. Liste uç noktası ayrıca durum, öncelik ve çalışan adına göre filtreleme; anahtar kelime araması, sıralama ve sayfalama sunar.
 
 ## Veri modeli
 
-Her görev şu alanları içerir: `id`, `title`, `description`, `assignee`, `status`, `priority`, `createdAt` ve `updatedAt`. Görevler için örnek durum değerleri `pending`, `in-progress` ve `completed`; öncelik değerleri `low`, `medium` ve `high` olarak kullanılabilir.
+Bir görev; `id`, `title`, `description`, `assignee`, `status`, `priority`, `createdAt` ve `updatedAt` alanlarından oluşur. Durum değerleri `pending`, `in-progress` ve `completed`; öncelik değerleri `low`, `medium` ve `high` olarak doğrulanır.
+
+## Kullanılan teknolojiler ve bileşenler
+
+- Node.js ve Express.js
+- Yerel JSON dosyasında veri saklama
+- Görev gövdesi ve liste sorguları için doğrulama middleware'i
+- İstek zamanı, HTTP metodu ve adresini yazan logger middleware'i
+- Postman ile API istekleri
 
 ## API özeti
 
-Görev uç noktaları `/api/tasks` adresi altındadır. API; görev ekleme, tüm görevleri listeleme, tek bir görevin ayrıntısını alma, mevcut görevi güncelleme ve görevi silme işlemlerini destekler. Ayrıca `/api/health` uç noktası sunucunun çalışıp çalışmadığını gösterir. Logger middleware'i her isteğin zaman damgasını, HTTP metodunu ve adresini konsola yazar.
+Görev uçları `/api/tasks` altında bulunur. `/api/reports` uçları tamamlanan ve bekleyen görev sayılarını, ayrıca genel durum ve öncelik özetini döndürür. `/api/health` sunucunun durumunu gösterir.
 
 ## Kapsam ve sınırlar
 
-Bu proje eğitim amacıyla hazırlanmıştır. Veriler yerel JSON dosyasında tutulur; kullanıcı girişi, rol yönetimi ve ilişkisel veritabanı bu temel sürümün kapsamında değildir. Uygulama yerel bilgisayarda çalıştırılıp Postman üzerinden denenebilir.
+Bu proje eğitim ve yerel geliştirme amacıyla hazırlanmıştır. Veriler `data/tasks.json` dosyasına kaydedilir. Kimlik doğrulama, yetkilendirme ve ilişkisel veritabanı bu sürümün kapsamında değildir.

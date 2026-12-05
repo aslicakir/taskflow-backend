@@ -2,55 +2,137 @@
   "info": {
     "_postman_id": "53c46f5e-18e8-4d48-a62b-43d5f365c4f1",
     "name": "TaskFlow Backend API",
-    "description": "TaskFlow görev yönetimi API'sinin temel CRUD uç noktaları.",
+    "description": "TaskFlow görev yönetimi CRUD, arama, filtreleme, sayfalama, doğrulama ve raporlama uçları.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3000" },
-    { "key": "taskId", "value": "task-001" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "taskId",
+      "value": "task-001"
+    }
   ],
   "item": [
     {
       "name": "Health",
-      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+      "description": "API'nin çalıştığını kontrol eder.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
     },
     {
       "name": "Görevleri listele",
-      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks" }
+      "description": "Görevleri sayfalı listele. status, priority, assignee, keyword, page, limit, sortBy ve sortOrder parametreleri kullanılabilir.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?page=1&limit=10&sortBy=createdAt&sortOrder=desc"
+      }
+    },
+    {
+      "name": "Görev ara",
+      "description": "Görev başlığı ve açıklamasında anahtar kelime arar.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/search?keyword=API"
+      }
+    },
+    {
+      "name": "Çalışana göre görevler",
+      "description": "Çalışan adına göre görevleri listeler.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/assignee/Proje%20Ekibi"
+      }
     },
     {
       "name": "Görev detayı",
-      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+      "description": "taskId değişkeninde tanımlı görevi getirir.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
     },
     {
       "name": "Görev ekle",
+      "description": "Yeni bir görev oluşturur. title zorunludur; durum ve öncelik tanımlı değerlerden seçilmelidir.",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"title\": \"Postman ile eklenen görev\",\n  \"description\": \"TaskFlow CRUD akışını dene.\",\n  \"assignee\": \"Proje Ekibi\",\n  \"status\": \"pending\",\n  \"priority\": \"high\"\n}",
-          "options": { "raw": { "language": "json" } }
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": "{{baseUrl}}/api/tasks"
       }
     },
     {
       "name": "Görev güncelle",
+      "description": "taskId değişkenindeki görevi kısmi olarak günceller.",
       "request": {
         "method": "PUT",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"status\": \"completed\",\n  \"priority\": \"medium\"\n}",
-          "options": { "raw": { "language": "json" } }
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": "{{baseUrl}}/api/tasks/{{taskId}}"
       }
     },
     {
       "name": "Görev sil",
-      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+      "description": "taskId değişkenindeki görevi siler.",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Tamamlanan görev raporu",
+      "description": "Tamamlanan görev sayısını verir.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/completed"
+      }
+    },
+    {
+      "name": "Bekleyen görev raporu",
+      "description": "Bekleyen görev sayısını verir.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/pending"
+      }
+    },
+    {
+      "name": "Görev özeti",
+      "description": "Toplam görev, durum ve öncelik sayılarını ve tamamlanma oranını verir.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/summary"
+      }
     }
   ]
 }
