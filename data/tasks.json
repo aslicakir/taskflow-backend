@@ -1,0 +1,22 @@
+[
+  {
+    "id": "task-001",
+    "title": "Proje gereksinimlerini incele",
+    "description": "TaskFlow projesinin temel ihtiyaçlarını listele.",
+    "assignee": "Proje Ekibi",
+    "status": "in-progress",
+    "priority": "high",
+    "createdAt": "2026-12-05T09:00:00.000Z",
+    "updatedAt": "2026-12-05T09:00:00.000Z"
+  },
+  {
+    "id": "task-002",
+    "title": "API uç noktalarını hazırla",
+    "description": "Görev ekleme, listeleme, detay, güncelleme ve silme uçlarını oluştur.",
+    "assignee": "Geliştirme Ekibi",
+    "status": "pending",
+    "priority": "medium",
+    "createdAt": "2026-12-05T09:15:00.000Z",
+    "updatedAt": "2026-12-05T09:15:00.000Z"
+  }
+]
