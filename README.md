@@ -65,7 +65,7 @@ Yeni görev oluşturulduğunda yanıt `201 Created` olur ve oluşturulan görevi
 
 ## Postman ile deneme
 
-`postman/TaskFlow.postman_collection.json` dosyasını Postman'a içe aktar. Koleksiyonda `baseUrl` varsayılan olarak `http://localhost:3000`, `taskId` ise `task-001` değerindedir. Yeni görev oluşturduktan sonra dönen ID'yi koleksiyonun `taskId` değişkenine yaz. Her temel CRUD isteğini ayrı çalıştırıp başarılı yanıtların ekran görüntülerini `docs/screenshots/` klasörüne ekle.
+`postman/TaskFlow.postman_collection.json` dosyasını Postman'a içe aktar. Koleksiyonda `baseUrl` varsayılan olarak `http://localhost:3000`, `taskId` ise `task-001` değerindedir. Yeni görev oluşturduktan sonra dönen ID'yi koleksiyonun `taskId` değişkenine yaz. Her temel CRUD isteğini ayrı çalıştırıp başarılı yanıtların ekran görüntülerini `docs/` klasörüne ekle.
 
 ## Proje yapısı
 
@@ -80,8 +80,12 @@ src/
 data/
   tasks.json
 docs/
+  delete-task.png
+  get-task-detail.png
+  get-task-list.png
+  post-task-create.png
   proje-tanitimi.md
-  screenshots/
+  put-task-update.png
 postman/
   TaskFlow.postman_collection.json
 ```
