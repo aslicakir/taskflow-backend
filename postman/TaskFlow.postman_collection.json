@@ -58,7 +58,7 @@
     },
     {
       "name": "Görev ekle",
-      "description": "Yeni bir görev oluşturur. title zorunludur; durum ve öncelik tanımlı değerlerden seçilmelidir.",
+      "description": "Yeni bir görev oluşturur. title, description, assignee ve priority zorunludur. status isteğe bağlıdır; gönderilmezse pending kullanılır. Durum ve öncelik tanımlı değerlerden seçilmelidir.",
       "request": {
         "method": "POST",
         "header": [
