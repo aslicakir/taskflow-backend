@@ -74,7 +74,7 @@ Liste yanıtı `data` ve `meta` alanlarını içerir. `meta`; sayfa, limit, topl
 }
 ~~~
 
-Yeni görev yanıtı `201 Created` olur. `title` zorunludur; diğer alanlar isteğe bağlıdır. Görev güncellemesinde yalnızca değişecek alanları gönderebilirsin. Geçersiz alanlar için API `400 Bad Request` döndürür.
+Yeni görev yanıtı `201 Created` olur. `title`, `description`, `assignee` ve `priority` zorunludur. `status` isteğe bağlıdır ve gönderilmezse `pending` kullanılır. Görev güncellemesinde yalnızca değişecek alanları gönderebilirsin. Geçersiz alanlar için API `400 Bad Request` döndürür.
 
 ### Postman
 
